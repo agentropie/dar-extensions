@@ -54,3 +54,17 @@ jobs:
             args+=(--locked)
           fi
           cargo test "${args[@]}"
+
+  ci:
+    name: ci
+    needs: [crates, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every needed job to pass
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS"
+          [[ "$FAILED" == "false" ]]
