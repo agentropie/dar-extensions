@@ -1672,11 +1672,3 @@ mod tests {
         assert!(guard.should_respond(bot_msg, "#room")); // allowed again
     }
 }
-
-#[cfg(test)]
-mod planted_failure {
-    #[test]
-    fn planted() {
-        assert_eq!(1, 2, "planted failure");
-    }
-}
