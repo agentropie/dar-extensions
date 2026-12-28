@@ -19,7 +19,7 @@ jobs:
       - id: list
         run: |
           crates=$(printf '%s\n' */Cargo.toml | jq -Rsc 'split("\n")[:-1] | map(rtrimstr("/Cargo.toml"))')
-          exit 1
+          echo "$crates"
           echo "crates=$crates" >> "$GITHUB_OUTPUT"
 
   test:
